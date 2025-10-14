@@ -7,16 +7,15 @@ on:
 
 jobs:
   build:
-    runs-on: 
-      - self-hosted 
+    runs-on: [self-hosted, homelab]
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Say hello
-        run: echo "Hello from my Homelab Runner on $(hostname)"
+      - name: Add dotnet to PATH
+        run: echo "$HOME/dotnet" >> $GITHUB_PATH
 
-      - name: Run sample build
-        run: |
-          dotnet --info
-          echo "Build simulation done!"
+      - name: Check .NET
+        run: dotnet --info
+
+      - name: Sample build
+        run: echo "Build simulation done!"
