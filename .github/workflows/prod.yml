@@ -1,0 +1,24 @@
+name: Production Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  prod-build:
+    uses: ./.github/workflows/node-ci.yml
+    with:
+      node-version: 20
+      runs-on: [self-hosted, prod-runner]
+    secrets: inherit
+    environment: production
+
+  prod-deploy:
+    needs: prod-build
+    runs-on: [self-hosted, prod-runner]
+    environment:
+      name: production
+    secrets: inherit
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "🚀 Deploying to production..."

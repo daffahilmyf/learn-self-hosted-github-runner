@@ -1,0 +1,11 @@
+name: PR Checks
+
+on:
+  pull_request:
+
+jobs:
+  pr-build:
+    uses: ./.github/workflows/node-ci.yml
+    with:
+      node-version: 20
+      runs-on: ubuntu-latest
