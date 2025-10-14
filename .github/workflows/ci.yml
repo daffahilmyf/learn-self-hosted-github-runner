@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -28,10 +29,14 @@ jobs:
         version: 9
         run_install: false
 
+    - name: Get pnpm store directory
+      id: pnpm-cache
+      run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_ENV
+
     - name: Cache pnpm store
       uses: actions/cache@v4
       with:
-        path: ~/.pnpm-store
+        path: ${{ env.STORE_PATH }}
         key: ${{ runner.os }}-node-${{ matrix.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}
         restore-keys: |
           ${{ runner.os }}-node-${{ matrix.node-version }}-
@@ -47,3 +52,13 @@ jobs:
 
     - name: Run Unit Tests
       run: pnpm test
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-output-node-${{ matrix.node-version }}
+        path: |
+          dist/
+          package.json
+          pnpm-lock.yaml
+          tsconfig.json
