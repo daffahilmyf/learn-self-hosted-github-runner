@@ -35,12 +35,3 @@ jobs:
           dd if=/dev/zero of=bigfile.bin bs=1M count=2048
           rm bigfile.bin
           echo "✅ Disk I/O stress test finished."
-
-      - name: Parallel Compilation (simulated heavy build)
-        run: |
-          echo "Compiling with 8 threads..."
-          gcc -xc - <<EOF -o stress_test
-          int main(){for(long i=0;i<1e9;i++);return 0;}
-          EOF
-          time make -j$(nproc) || true
-          echo "✅ Build simulation finished."
