@@ -1,0 +1,46 @@
+name: Homelab Heavy Load Test
+
+on:
+  workflow_dispatch: 
+  push:
+    branches:
+      - main
+
+jobs:
+  heavy-job:
+    runs-on: self-hosted 
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: CPU Stress Test (matrix build simulation)
+        run: |
+          echo "Running CPU heavy loop..."
+          for i in {1..8}; do
+            (yes "CPU load test on core $i" > /dev/null &) 
+          done
+          sleep 30
+          killall yes || true
+          echo "✅ CPU stress test finished."
+
+      - name: Memory Stress Test
+        run: |
+          echo "Allocating 1GB RAM with stress test"
+          dd if=/dev/zero of=/dev/null bs=1M count=1024 &
+          sleep 15
+          echo "✅ Memory stress test finished."
+
+      - name: Disk I/O Stress Test
+        run: |
+          echo "Running disk write test..."
+          dd if=/dev/zero of=bigfile.bin bs=1M count=2048
+          rm bigfile.bin
+          echo "✅ Disk I/O stress test finished."
+
+      - name: Parallel Compilation (simulated heavy build)
+        run: |
+          echo "Compiling with 8 threads..."
+          gcc -xc - <<EOF -o stress_test
+          int main(){for(long i=0;i<1e9;i++);return 0;}
+          EOF
+          time make -j$(nproc) || true
+          echo "✅ Build simulation finished."
