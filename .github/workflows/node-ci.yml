@@ -9,7 +9,6 @@ on:
       runs-on:
         required: true
         type: string
-    secrets: inherit 
 
 jobs:
   build-and-test:

@@ -11,14 +11,12 @@ jobs:
       node-version: 20
       runs-on: [self-hosted, prod-runner]
     secrets: inherit
-    environment: production
 
   prod-deploy:
     needs: prod-build
     runs-on: [self-hosted, prod-runner]
     environment:
-      name: production
-    secrets: inherit
+      name: production 
     steps:
       - uses: actions/checkout@v4
       - run: echo "🚀 Deploying to production..."

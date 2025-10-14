@@ -11,4 +11,12 @@ jobs:
       node-version: 20
       runs-on: [self-hosted, stage-runner]
     secrets: inherit
-    environment: staging
+
+  stage-deploy:
+    needs: stage-build
+    runs-on: [self-hosted, stage-runner]
+    environment:
+      name: staging
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "🚀 Deploying to staging..."
