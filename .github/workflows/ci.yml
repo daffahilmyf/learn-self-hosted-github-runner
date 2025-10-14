@@ -17,10 +17,12 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
-        cache: 'pnpm'
 
-    - name: Install pnpm
-      run: npm install -g pnpm
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v2
+      with:
+        version: 9
+        run_install: false
 
     - name: Cache pnpm store
       uses: actions/cache@v4
@@ -41,13 +43,3 @@ jobs:
 
     - name: Run Unit Tests
       run: pnpm test
-
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: fastify-app-node-${{ matrix.node-version }}
-        path: |
-          dist/
-          package.json
-          pnpm-lock.yaml
-          tsconfig.json
