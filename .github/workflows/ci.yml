@@ -17,26 +17,27 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
+        cache: 'pnpm'
 
     - name: Cache Node.js modules
       uses: actions/cache@v4
       with:
-        path: ~/.npm
-        key: ${{ runner.os }}-node-${{ matrix.node-version }}-${{ hashFiles('package-lock.json') }}
+        path: ~/.pnpm-store
+        key: ${{ runner.os }}-node-${{ matrix.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}
         restore-keys: |
           ${{ runner.os }}-node-${{ matrix.node-version }}-
 
     - name: Build/Install Dependencies
-      run: npm install
+      run: pnpm install
 
     - name: Lint code
-      run: npm run lint
+      run: pnpm run lint
 
     - name: Build TypeScript
       run: npm run build
 
     - name: Run Unit Tests
-      run: npm test
+      run: pnpm test
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v4
