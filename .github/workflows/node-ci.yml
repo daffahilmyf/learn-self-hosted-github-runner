@@ -6,13 +6,11 @@ on:
       node-version:
         required: true
         type: string
-      runs-on:
-        required: true
-        type: string
+    secrets: inherit
 
 jobs:
   build-and-test:
-    runs-on: ${{ inputs.runs-on }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 

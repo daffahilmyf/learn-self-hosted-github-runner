@@ -9,14 +9,13 @@ jobs:
     uses: ./.github/workflows/node-ci.yml
     with:
       node-version: 20
-      runs-on: [self-hosted, prod-runner]
     secrets: inherit
 
   prod-deploy:
     needs: prod-build
     runs-on: [self-hosted, prod-runner]
     environment:
-      name: production 
+      name: production
     steps:
       - uses: actions/checkout@v4
       - run: echo "🚀 Deploying to production..."

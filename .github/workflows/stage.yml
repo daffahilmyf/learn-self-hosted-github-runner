@@ -9,7 +9,6 @@ jobs:
     uses: ./.github/workflows/node-ci.yml
     with:
       node-version: 20
-      runs-on: [self-hosted, stage-runner]
     secrets: inherit
 
   stage-deploy:
