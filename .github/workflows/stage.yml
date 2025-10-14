@@ -6,16 +6,40 @@ on:
 
 jobs:
   stage-build:
-    uses: ./.github/workflows/node-ci.yml
-    with:
-      node-version: 20
-    secrets: inherit
+    runs-on: [self-hosted, stage-runner]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 9
+          run_install: false
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_ENV
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: stage-${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            stage-${{ runner.os }}-node-
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run build
+      - run: pnpm test
 
   stage-deploy:
     needs: stage-build
     runs-on: [self-hosted, stage-runner]
-    environment:
-      name: staging
+    environment: staging
     steps:
       - uses: actions/checkout@v4
       - run: echo "🚀 Deploying to staging..."
