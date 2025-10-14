@@ -15,8 +15,3 @@ jobs:
 
       - name: Say hello
         run: echo "Hello from my Homelab Runner on $(hostname)"
-
-      - name: Run sample build
-        run: |
-          dotnet --info
-          echo "Build simulation done!"
